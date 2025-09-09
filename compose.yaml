@@ -1,0 +1,15 @@
+services:
+  frontend:
+    build: {context: ./frontend}
+    ports: ["8080:80"]
+    depends_on: [node-api, py-api]
+    
+  node-api:
+    build: {context: ./backend}
+    expose: ["5000"]
+  
+  py-api:
+    build: {context: ./fastapi}
+    expose: ["5001"]
+
+  
